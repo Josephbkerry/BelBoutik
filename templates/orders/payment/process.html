@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-center py-5">
+    <div class="card border-0 shadow-sm rounded-4" style="max-width: 550px; width: 100%; background-color: #ffffff;">
+        <div class="card-body p-5 text-center">
+            
+            <!-- LOGO MONCASH STYLE PREMIUM -->
+            <div class="mb-4">
+                <span class="badge px-4 py-2 fs-5 fw-bold rounded-pill shadow-sm" style="background-color: #FFD200; color: #000000; border: 1px solid #e0b200;">
+                    Mon<span style="color: #E31B23;">Cash</span>
+                </span>
+            </div>
+
+            <!-- DETAY COMMANDE -->
+            <h1 class="h3 fw-bold mb-3 text-dark">Portail de Paiement</h1>
+            <p class="text-muted mb-4">Commande n°<strong>{{ order.id }}</strong></p>
+            
+            <!-- TI BOXT MONSTAN REYÈL LA -->
+            <div class="p-4 bg-light rounded-4 mb-4 border">
+                <span class="text-secondary small d-block mb-1 text-uppercase fw-semibold" style="letter-spacing: 1px;">Montant à payer</span>
+                <span class="h2 fw-bold text-primary">{{ total_amount }} USD</span>
+            </div>
+
+            <p class="text-muted mb-4 small">
+                <i class="bi bi-info-circle text-warning me-1"></i>
+                Cliquez sur le bouton ci-dessous pour simuler la validation et l'autorisation du paiement MonCash de manière sécurisée.
+            </p>
+            
+            <!-- FÒM SIMULATION AN -->
+            <form method="post" class="mb-3">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-warning btn-lg rounded-pill w-100 py-3 fw-bold shadow-sm hover-scale text-dark" style="background-color: #FFD200; border: none;">
+                    <i class="bi bi-phone-vibrate me-2"></i>Simuler le paiement
+                </button>
+            </form>
+
+            <!-- RETOUR APRE ANILASYON -->
+            <a href="{% url 'cart:cart_detail' %}" class="btn btn-link text-muted text-decoration-none small">
+                <i class="bi bi-arrow-left me-1"></i> Annuler et retourner au panier
+            </a>
+
+            <!-- TI NOT SEKIRITE -->
+            <hr class="my-4 text-muted">
+            <div class="d-flex align-items-center justify-content-center gap-2 text-success small">
+                <i class="bi bi-shield-lock-fill"></i>
+                <span>Connexion cryptée et sécurisée</span>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- TI STYLE POU EFE HOVER SOU BOUTON AN -->
+<style>
+    .hover-scale {
+        transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .hover-scale:hover {
+        transform: translateY(-2px);
+        background-color: #e6bd00 !important;
+    }
+</style>
+{% endblock %}

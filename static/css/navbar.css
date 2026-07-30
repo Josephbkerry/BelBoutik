@@ -1,0 +1,92 @@
+/* Navbar styles for BelBoutik */
+
+.topbar {
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+}
+
+.topbar a {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.topbar a:hover {
+  color: #ffffff;
+}
+
+.navbar-white {
+  background: #ffffff;
+}
+
+.navbar {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.navbar.scrolled {
+  background-color: #ffffff;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+.navbar-brand {
+  font-size: 1.35rem;
+  letter-spacing: 0.08em;
+}
+
+.brand-icon {
+  min-width: 48px;
+  min-height: 48px;
+  background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+  border-radius: 14px;
+}
+
+.brand-icon i {
+  color: #ffffff;
+}
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler-icon {
+  filter: invert(0.25);
+}
+
+.navbar-nav .nav-link {
+  color: var(--brand-dark);
+  transition: var(--transition-smooth);
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: var(--brand-blue);
+}
+
+.search-form {
+  position: relative;
+}
+
+.search-form .form-control {
+  min-width: 270px;
+  border-radius: 999px;
+  padding: 0.75rem 1.15rem;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+}
+
+.nav-cart-count {
+  min-width: 1.85rem;
+  min-height: 1.85rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+
+.navbar .btn-outline-primary {
+  border-radius: 999px;
+}
+
+@media (max-width: 991px) {
+  .search-form {
+    display: none;
+  }
+}

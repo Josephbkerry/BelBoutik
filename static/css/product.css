@@ -1,0 +1,38 @@
+/* Product page and product card styles */
+
+.product-card {
+  background: #ffffff;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 32px 60px rgba(15, 23, 42, 0.12);
+}
+
+.product-card .badge {
+  font-size: 0.85rem;
+}
+
+.product-card h3 {
+  font-size: 1.05rem;
+}
+
+.product-card .btn {
+  border-radius: 999px;
+}
+
+.product-add-card {
+  background: #ffffff;
+  border-radius: 1.5rem;
+}
+
+.product-add-card .form-label {
+  font-weight: 700;
+}
+
+.product-add-card .form-check-label {
+  margin-left: 0.5rem;
+}

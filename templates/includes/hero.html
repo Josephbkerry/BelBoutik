@@ -1,0 +1,184 @@
+{% load static %}
+
+<!-- ===========================
+     HERO SECTION
+============================ -->
+<section class="hero-section py-5 my-4 position-relative overflow-hidden"
+         style="background: linear-gradient(135deg,#f0f7ff 0%,#ffffff 100%); border-radius:24px;">
+
+    <div class="container py-4">
+
+        <div class="row align-items-center g-5">
+
+            <!-- ===========================
+                 LEFT CONTENT
+            ============================ -->
+            <div class="col-lg-6">
+
+                <!-- Badge -->
+                <div class="d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill bg-white shadow-sm border border-primary-subtle mb-4">
+                    <span class="badge bg-primary rounded-circle">
+                        <i class="bi bi-check-lg"></i>
+                    </span>
+
+                    <span class="fw-semibold text-primary">
+                        Boutique Électronique Officielle
+                    </span>
+                </div>
+
+                <!-- Title -->
+                <h1 class="display-4 fw-bold mb-3">
+
+                    Le meilleur de la
+
+                    <span class="text-primary">
+                        technologie
+                    </span>
+
+                    à portée de main.
+
+                </h1>
+
+                <!-- Description -->
+                <p class="lead text-secondary mb-4">
+
+                    Découvrez une large sélection de smartphones,
+                    ordinateurs, casques, montres connectées,
+                    caméras et accessoires de qualité,
+                    au meilleur prix avec une livraison rapide partout en Haïti.
+
+                </p>
+
+                <!-- Buttons -->
+                <div class="d-flex flex-wrap gap-3 mb-5">
+
+                    <!-- Bouton 1: Katalòg prensipal -->
+                    <a href="{% url 'shop:product_list' %}"
+                       class="btn btn-primary btn-lg rounded-pill px-4">
+
+                        Acheter maintenant
+
+                        <i class="bi bi-arrow-right ms-2"></i>
+
+                    </a>
+
+                    <!-- Bouton 2: Desann sou pwodui vedèt yo -->
+                    <a href="#featured-products"
+                       class="btn btn-outline-primary btn-lg rounded-pill px-4">
+
+                        Découvrir nos offres
+
+                    </a>
+
+                </div>
+
+                <!-- Statistics -->
+                <div class="row g-4 pt-3 border-top">
+
+                    <div class="col-4">
+
+                        <div class="d-flex align-items-center">
+
+                            <i class="bi bi-box-seam fs-2 text-primary me-3"></i>
+
+                            <div>
+
+                                <h5 class="fw-bold mb-0">
+
+                                    2 500+
+
+                                </h5>
+
+                                <small class="text-muted">
+
+                                    Produits
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-4">
+
+                        <div class="d-flex align-items-center">
+
+                            <i class="bi bi-truck fs-2 text-primary me-3"></i>
+
+                            <div>
+
+                                <h5 class="fw-bold mb-0">
+
+                                    24h
+
+                                </h5>
+
+                                <small class="text-muted">
+
+                                    Livraison
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-4">
+
+                        <div class="d-flex align-items-center">
+
+                            <i class="bi bi-shield-check fs-2 text-primary me-3"></i>
+
+                            <div>
+
+                                <h5 class="fw-bold mb-0">
+
+                                    100%
+
+                                </h5>
+
+                                <small class="text-muted">
+
+                                    Sécurisé
+
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ===========================
+                 RIGHT CONTENT
+            ============================ -->
+
+            <div class="col-lg-6">
+
+                <div class="text-center">
+
+                    <img
+                        src="{% static 'images/hero-banner.png' %}"
+                        class="img-fluid rounded-5 shadow-lg"
+                        alt="BelBoutik Hero">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Point d'ancrage pour les produits -->
+<section id="featured-products"></section>

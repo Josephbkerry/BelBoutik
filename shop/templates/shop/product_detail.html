@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card box-shadow-soft border-0 overflow-hidden">
+            {% if product.image %}
+                <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}" style="height: 520px; object-fit: cover;">
+            {% else %}
+                <div class="bg-light d-flex align-items-center justify-content-center" style="height:520px;">Aucune image</div>
+            {% endif %}
+            <div class="card-body p-5">
+                <span class="badge badge-promo mb-3">Nouveau</span>
+                <h1 class="display-6 fw-bold">{{ product.name }}</h1>
+                <p class="text-muted mb-4">{{ product.category.name }} • Réf. #{{ product.id }}</p>
+                <div class="d-flex align-items-center gap-3 mb-4">
+                    <span class="h3 text-primary fw-bold">{{ product.price }} USD</span>
+                    {% if product.stock > 0 %}
+                        <span class="badge bg-success">En stock</span>
+                    {% else %}
+                        <span class="badge bg-secondary">Rupture</span>
+                    {% endif %}
+                </div>
+                <p class="text-muted mb-5">{{ product.description }}</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{% url 'cart:cart_add' product.id %}" class="btn btn-primary btn-lg rounded-pill px-5">Ajouter au panier</a>
+                    <a href="{% url 'shop:product_list' %}" class="btn btn-outline-primary btn-lg rounded-pill">Retour au catalogue</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <aside class="col-lg-4">
+        <div class="card box-shadow-soft border-0 p-4 mb-4">
+            <h5 class="fw-semibold mb-3">Détails rapides</h5>
+            <ul class="list-group list-group-flush">
+                <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3 border-0">
+                    <span>Prix</span>
+                    <span class="fw-semibold">{{ product.price }} USD</span>
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3 border-0">
+                    <span>Disponibilité</span>
+                    {% if product.stock > 0 %}
+                        <span class="text-success">En stock</span>
+                    {% else %}
+                        <span class="text-secondary">Rupture</span>
+                    {% endif %}
+                </li>
+                <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-3 border-0">
+                    <span>Quantité disponible</span>
+                    <span>{{ product.stock }}</span>
+                </li>
+            </ul>
+        </div>
+        <div class="card box-shadow-soft border-0 p-4">
+            <h5 class="fw-semibold mb-3">Produits similaires</h5>
+            {% for similar in product.category.products.all %}
+                {% if similar.id != product.id %}
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="flex-shrink-0 bg-secondary bg-opacity-10 rounded-3 me-3" style="width:65px; height:65px;">
+                            {% if similar.image %}
+                                <img src="{{ similar.image.url }}" alt="{{ similar.name }}" class="img-fluid rounded-3" style="height:65px; object-fit:cover; width:65px;">
+                            {% endif %}
+                        </div>
+                        <div>
+                            <a href="{% url 'shop:product_detail' similar.slug %}" class="fw-semibold text-dark">{{ similar.name|truncatechars:28 }}</a>
+                            <p class="mb-0 text-muted">{{ similar.price }} USD</p>
+                        </div>
+                    </div>
+                {% endif %}
+            {% empty %}
+                <p class="text-muted">Aucun produit similaire pour le moment.</p>
+            {% endfor %}
+        </div>
+    </aside>
+</div>
+{% endblock %}

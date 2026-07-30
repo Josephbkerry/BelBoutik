@@ -1,0 +1,212 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Accueil - BelBoutik | Électronique & Technologie{% endblock %}
+
+{% block content %}
+
+{% if not category and not is_promo and not is_nouveau and not search_query %}
+<section class="bg-gradient-light py-5 my-3 rounded-4 shadow-sm border border-light position-relative overflow-hidden" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);">
+    <div class="container py-3">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-4 mb-lg-0">
+                <span class="badge bg-primary-subtle text-primary fw-bold px-3 py-2 rounded-pill mb-3">
+                    <i class="bi bi-lightning-charge-fill me-1"></i> Nouvèl Arivaj 2026
+                </span>
+                <h1 class="display-4 fw-black text-dark mb-3 lh-sm" style="font-weight: 800;">
+                    Découvrez les meilleurs produits électroniques
+                </h1>
+                <p class="lead text-secondary mb-4 fs-5">
+                    Qualité garantie, prix imbattables et livraison rapide partout en Haïti.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a href="#produits-vedettes" class="btn btn-primary btn-lg rounded-pill px-4 shadow-sm fw-bold">
+                        <i class="bi bi-cart-fill me-2"></i>Acheter maintenant
+                    </a>
+                    <a href="#produits-vedettes" class="btn btn-outline-dark btn-lg rounded-pill px-4 fw-semibold">
+                        Voir le catalogue
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center">
+                <img src="{% static 'images/hero-banner.png' %}" alt="Hero Image">
+                    
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="row g-3 text-center">
+        <div class="col-6 col-md-3">
+            <div class="p-3 bg-white rounded-4 shadow-sm border border-light h-100 d-flex align-items-center gap-3">
+                <div class="bg-primary-subtle text-primary rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                    <i class="bi bi-truck fs-4"></i>
+                </div>
+                <div class="text-start">
+                    <h6 class="fw-bold mb-0 text-dark">Livraison rapide</h6>
+                    <small class="text-muted">Partout en Haïti</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-3 bg-white rounded-4 shadow-sm border border-light h-100 d-flex align-items-center gap-3">
+                <div class="bg-primary-subtle text-primary rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                    <i class="bi bi-shield-check fs-4"></i>
+                </div>
+                <div class="text-start">
+                    <h6 class="fw-bold mb-0 text-dark">Paiement sécurisé</h6>
+                    <small class="text-muted">100% sécurisé</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-3 bg-white rounded-4 shadow-sm border border-light h-100 d-flex align-items-center gap-3">
+                <div class="bg-primary-subtle text-primary rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                    <i class="bi bi-arrow-counterclockwise fs-4"></i>
+                </div>
+                <div class="text-start">
+                    <h6 class="fw-bold mb-0 text-dark">Garantie 12 mois</h6>
+                    <small class="text-muted">Sur tous les produits</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-3 bg-white rounded-4 shadow-sm border border-light h-100 d-flex align-items-center gap-3">
+                <div class="bg-primary-subtle text-primary rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 50px; height: 50px;">
+                    <i class="bi bi-headset fs-4"></i>
+                </div>
+                <div class="text-start">
+                    <h6 class="fw-bold mb-0 text-dark">Support 24/7</h6>
+                    <small class="text-muted">Assistance dédiée</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold m-0 text-dark">Catégories populaires</h4>
+        <a href="{% url 'shop:product_list' %}" class="text-primary text-decoration-none fw-semibold small">
+            Voir tout <i class="bi bi-chevron-right"></i>
+        </a>
+    </div>
+
+    <div class="row g-3">
+        {% for c in categories %}
+        <div class="col-6 col-md-4 col-lg-2">
+            <a href="{% url 'shop:product_list_by_category' c.slug %}" class="text-decoration-none">
+                <div class="card border-0 shadow-sm text-center py-3 h-100 rounded-4 hover-lift transition-all">
+                    <div class="card-body p-2">
+                        <div class="bg-light rounded-circle mx-auto mb-2 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="bi bi-phone fs-3 text-primary"></i>
+                        </div>
+                        <h6 class="fw-bold text-dark m-0 small">{{ c.name }}</h6>
+                    </div>
+                </div>
+            </a>
+        </div>
+        {% empty %}
+        <div class="col-12"><p class="text-muted">Aucune catégorie disponible pour le moment.</p></div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="py-4" id="produits-vedettes">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold m-0 text-dark">
+            {% if category %}
+                Catégorie : <span class="text-primary">{{ category.name }}</span>
+            {% elif is_promo %}
+                Nos <span class="text-primary">Promotions</span>
+            {% elif is_nouveau %}
+                Nos <span class="text-primary">Nouveautés</span>
+            {% elif search_query %}
+                Résultats pour : <span class="text-primary">"{{ search_query }}"</span>
+            {% else %}
+                Produits en vedette
+            {% endif %}
+        </h4>
+
+        {% if category or is_promo or is_nouveau or search_query %}
+            <a href="{% url 'shop:product_list' %}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                <i class="bi bi-x-circle me-1"></i> Effacer le filtre
+            </a>
+        {% endif %}
+    </div>
+
+    <div class="row g-4">
+        {% for product in products %}
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm border-0 rounded-4 overflow-hidden card-hover transition-all">
+                    
+                    <div class="position-absolute top-0 start-0 m-3 z-1">
+                        {% if is_promo %}
+                            <span class="badge bg-danger fw-bold rounded-pill px-2 py-1">PROMO -15%</span>
+                        {% elif is_nouveau %}
+                            <span class="badge bg-success fw-bold rounded-pill px-2 py-1">NOUVEAU</span>
+                        {% endif %}
+                    </div>
+
+                    <a href="{% url 'shop:product_detail' product.slug %}" class="text-decoration-none">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" class="card-img-top p-3 rounded-4" alt="{{ product.name }}" style="height: 220px; object-fit: contain;">
+                        {% else %}
+                            <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?w=400&auto=format&fit=crop&q=80" class="card-img-top p-3 rounded-4" alt="Pas d'image" style="height: 220px; object-fit: contain;">
+                        {% endif %}
+                    </a>
+                    
+                    <div class="card-body d-flex flex-column p-3 pt-0">
+                        <small class="text-muted mb-1 fs-7">{{ product.category.name }}</small>
+                        
+                        <h6 class="card-title fw-bold mb-1 text-truncate">
+                            <a href="{% url 'shop:product_detail' product.slug %}" class="text-dark text-decoration-none">
+                                {{ product.name }}
+                            </a>
+                        </h6>
+
+                        <div class="text-warning small mb-2">
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-fill"></i>
+                            <i class="bi bi-star-half"></i>
+                            <span class="text-muted ms-1 fs-7">(4.5)</span>
+                        </div>
+                        
+                        <div class="mt-auto pt-2 border-top d-flex align-items-center justify-content-between">
+                            <div>
+                                <span class="fw-extrabold text-primary fs-5">${{ product.price }}</span>
+                            </div>
+                            <a href="{% url 'shop:product_detail' product.slug %}" class="btn btn-primary rounded-pill px-3 btn-sm fw-semibold">
+                                Voir
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center py-5 bg-white rounded-4 shadow-sm">
+                <i class="bi bi-box-seam text-muted display-1 d-block mb-3"></i>
+                <h4 class="fw-bold text-secondary">Aucun produit disponible</h4>
+                <p class="text-muted">Il n'y a aucun produit trouvé selon vos critères de recherche.</p>
+                <a href="{% url 'shop:product_list' %}" class="btn btn-primary rounded-pill px-4 mt-2">
+                    Voir tous les produits
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<style>
+    .transition-all { transition: all 0.3s ease-in-out; }
+    .hover-lift:hover { transform: translateY(-5px); }
+    .card-hover:hover { transform: translateY(-6px); box-shadow: 0 12px 24px rgba(0,0,0,0.08) !important; }
+    .fw-extrabold { font-weight: 800; }
+    .fs-7 { font-size: 0.8rem; }
+</style>
+
+{% endblock %}

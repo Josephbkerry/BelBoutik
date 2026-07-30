@@ -1,0 +1,77 @@
+/* Home page styles for BelBoutik */
+
+.hero-banner {
+  min-height: 700px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  opacity: 0.45;
+}
+
+.hero-content {
+  padding: 3rem;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.8rem, 4vw, 4.4rem);
+  line-height: 1.05;
+}
+
+.hero-content p {
+  max-width: 520px;
+}
+
+.hero-button {
+  padding: 1rem 2rem;
+}
+
+.category-card,
+.product-card,
+.feature-card,
+.testimonial-card,
+.newsletter-card,
+.contact-card {
+  border-radius: 1.5rem;
+  background: #ffffff;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+}
+
+.category-card {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.category-card h5 {
+  font-weight: 700;
+}
+
+.feature-card {
+  padding: 1.8rem;
+  border-radius: 1.5rem;
+}
+
+.icon-circle {
+  width: 60px;
+  height: 60px;
+  border-radius: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-card {
+  min-height: 220px;
+}
+
+.testimonial-card p {
+  color: #475569;
+}
+
+.newsletter-card {
+  border-radius: 1.5rem;
+}
+
+.contact-card {
+  border-radius: 1.5rem;
+}

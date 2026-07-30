@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<section class="section-panel py-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+        <div>
+            <h1 class="section-heading">Ajouter un produit</h1>
+            <p class="section-subtitle">Gérez votre catalogue et ajoutez de nouveaux produits attractifs.</p>
+        </div>
+        <a href="{% url 'shop:product_list' %}" class="btn btn-outline-primary rounded-pill">Retour au catalogue</a>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card product-add-card border-0 shadow-sm p-4">
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label fw-semibold">Catégorie</label>
+                            {{ form.category }}
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label fw-semibold">Nom du produit</label>
+                            {{ form.name }}
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label fw-semibold">Slug</label>
+                            {{ form.slug }}
+                            <div class="form-text">{{ form.slug.help_text }}</div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <label class="form-label fw-semibold">Prix</label>
+                            {{ form.price }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label fw-semibold">Description</label>
+                            {{ form.description }}
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label fw-semibold">Stock</label>
+                            {{ form.stock }}
+                        </div>
+                        <div class="col-12 col-md-4 d-flex align-items-end">
+                            <div class="form-check py-2">
+                                {{ form.available }}
+                                <label class="form-check-label">Disponible</label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4">
+                            <label class="form-label fw-semibold">Image</label>
+                            {{ form.image }}
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex flex-column flex-sm-row gap-3">
+                        <button type="submit" class="btn btn-primary rounded-pill px-5">Créer le produit</button>
+                        <a href="{% url 'shop:product_list' %}" class="btn btn-outline-secondary rounded-pill px-5">Annuler</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <aside class="col-lg-4">
+            <div class="card border-0 shadow-sm p-4 h-100 bg-light">
+                <h5 class="fw-semibold mb-3">Astuce</h5>
+                <p class="text-muted mb-3">Ajoute des produits qui ont une image claire, une description courte et un prix précis pour encourager les achats.</p>
+                <ul class="list-unstyled text-muted small">
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Utilise des noms simples et visibles.</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Complète chaque fiche avec une catégorie.</li>
+                    <li class="mb-2"><i class="bi bi-check-circle-fill text-primary me-2"></i>Active seulement les produits disponibles.</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</section>
+{% endblock %}

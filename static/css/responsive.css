@@ -1,0 +1,52 @@
+/* Responsive styles for BelBoutik */
+
+@media (max-width: 991px) {
+  .hero-banner {
+    min-height: auto;
+  }
+
+  .hero-content,
+  .hero-card-image,
+  .hero-spotlight-card {
+    padding: 1.5rem !important;
+  }
+
+  .hero-stat-box {
+    min-width: 100%;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .topbar {
+    text-align: center;
+  }
+
+  .topbar .container {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .navbar .container {
+    gap: 1rem;
+  }
+
+  .navbar-nav {
+    margin-top: 1rem;
+  }
+
+  .search-form {
+    display: none !important;
+  }
+
+  .footer {
+    text-align: center;
+  }
+
+  .footer .row > div {
+    text-align: center;
+  }
+}

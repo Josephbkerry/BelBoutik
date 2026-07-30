@@ -1,0 +1,20 @@
+/* Cart page styles for BelBoutik */
+
+.cart-summary {
+  background: #ffffff;
+  border-radius: 1.5rem;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+}
+
+.cart-item {
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.cart-item:last-child {
+  border-bottom: none;
+}
+
+.cart-total {
+  background: #f8fafc;
+  border-radius: 1.25rem;
+}

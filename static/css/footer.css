@@ -1,0 +1,53 @@
+/* Footer styles for BelBoutik */
+
+.footer {
+  background: linear-gradient(180deg, #1d4ed8 0%, #2563eb 100%);
+  color: #F8FAFC;
+}
+
+.footer .footer-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.footer a {
+  color: rgba(248, 250, 252, 0.92);
+}
+
+.footer a:hover {
+  color: #ffffff;
+}
+
+.footer ul {
+  padding: 0;
+  list-style: none;
+}
+
+.footer .form-control,
+.footer .btn {
+  border-radius: 999px;
+}
+
+.footer .btn-primary {
+  background-color: #ffffff;
+  color: #2563eb;
+  border-color: transparent;
+}
+
+.footer .btn-primary:hover,
+.footer .btn-primary:focus {
+  background-color: #e2e8f0;
+}
+
+.footer .border-white-25 {
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.footer .text-muted {
+  color: rgba(248, 250, 252, 0.8) !important;
+}
+
+.footer .footer-note {
+  color: rgba(248, 250, 252, 0.75);
+}
